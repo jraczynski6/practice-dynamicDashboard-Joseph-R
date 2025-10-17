@@ -1,15 +1,14 @@
-import './App.css'
+import './App.css';
+import DynamicDashboard from './components/Dynamic-Dashboard';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
       <div>
-
+        <DynamicDashboard />
       </div>
-    </>  
+    </>
   )
 }
 
-export default App
+export default App;
