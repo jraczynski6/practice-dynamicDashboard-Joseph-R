@@ -1,6 +1,7 @@
 function DynamicDashboard() {
     const userName = "Joe";
     const hasPremium = true;
+    const currentDate = new Date().toLocaleDateString();
 
     //greeting
     function getGreeting() {
@@ -19,19 +20,36 @@ function DynamicDashboard() {
         { taskName: "learn react", completed: false }
     ]
 
+    //task counter
+    function getTaskCounter() {
+        const completeCounter = tasks.filter(task => task.completed).length;
+        const incompleteCounter = tasks.filter(task => !task.completed).length; // do not forget the NOT operator
+        return { completeCounter, incompleteCounter }; // function can only return one value, so return obj
+    }
+
+    //deconstruct obj to call taskcounter
+    const { completeCounter, incompleteCounter } = getTaskCounter();
+
+    // console.log("Complete", completeCounter);
+    // console.log("incomplete", incompleteCounter);
+
     return (
         <div>
+            {/* don't always need a function in react. you can input a variable */}
+            <p>{currentDate}</p>
             <h1>{getGreeting()}</h1>
             <p>{getPremiumMessage()}</p>
             <ul>
                 {tasks.map((task, index) => {
                     return ( // list items must have a unique key in react
-                        <li key={index}> 
+                        <li key={index} className={task.completed ? "complete" : "incomplete"}>
                             {task.taskName} {task.completed ? "✅" : "❌"}
                         </li>
                     );
                 })}
             </ul>
+            <p>Tasks complete: {completeCounter}</p>
+            <p>Tasks remaining: {incompleteCounter}</p>
         </div>
     )
 }
